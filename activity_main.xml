@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://android.com"
+    android:layout_width="match_index"
+    android:layout_height="match_index"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <EditText
+        android:id="@+id/userInput"
+        android:layout_width="match_index"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:hint="Tell the agent what to do (e.g., Take a photo)"
+        android:gravity="top"
+        android:inputType="textMultiLine" />
+
+    <Button
+        android:id="@+id/sendButton"
+        android:layout_width="match_index"
+        android:layout_height="wrap_content"
+        android:text="Send to AI Agent" />
+</LinearLayout>

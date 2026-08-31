@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <script type="module">
+        async function runAgent(userInput) {
+            try {
+                // 1. Get a free key from Google AI Studio and paste it here
+                const FREE_GEMINI_KEY = "AQ.Ab8RN6JQ43q4Ou1pvr4Y7-U30kIivLB6QwGLu2kgtVrcG8HjWw";
+                
+                // 2. Call Google's free Gemini API endpoint
+                const url = `https://googleapis.com{AQ.Ab8RN6JQ43q4Ou1pvr4Y7-U30kIivLB6QwGLu2kgtVrcG8HjWw}`;
+
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{
+                            parts: [{
+                                text: `You are an Android assistant. If the user wants to take a photo or picture, reply ONLY with the text "ACTION:CAMERA". Otherwise, reply with a helpful conversational text. User prompt: ${userInput}`
+                            }]
+                        }]
+                    })
+                });
+
+                const data = await response.json();
+                
+                // 3. Extract the text response out of the Gemini data object
+                const aiReply = data.candidates[0].content.parts[0].text;
+
+                // 4. Send the choice back up to your native Java app layer
+                if (aiReply.includes("ACTION:CAMERA")) {
+                    AndroidBridge.executeNativeAction("open_camera");
+                } else {
+                    AndroidBridge.onAgentResponse(aiReply);
+                }
+            } catch (error) {
+                AndroidBridge.onError(error.toString());
+            }
+        }
+
+        // Expose function execution line to Java layout controller
+        window.runAgent = runAgent;
+    </script>
+</head>
+<body></body>
+</html>
+
